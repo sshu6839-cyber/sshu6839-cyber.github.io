@@ -1,4 +1,4 @@
-const CACHE = 'zhuanshi-gujie-v1-play21'
+const CACHE = 'zhuanshi-gujie-v1-play28'
 const PRECACHE = [
   '/',
   '/index.html',
