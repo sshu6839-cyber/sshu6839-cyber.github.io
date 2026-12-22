@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="转世到蛊界" />
+    <meta name="theme-color" content="#0d0b0e" />
+    <meta name="description" content="转世坠入蛊界。天道无情，弱肉强食。一部可玩的暗黑修仙录。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>转世到蛊界</title>
+    <script>
+      (function () {
+        function sync() {
+          var view = window.visualViewport;
+          var width = Math.round((view && view.width) || window.innerWidth);
+          var height = Math.round((view && view.height) || window.innerHeight);
+          var root = document.documentElement;
+          root.style.setProperty('--vw', width + 'px');
+          root.style.setProperty('--vh', height + 'px');
+          root.style.setProperty('--vv-top', Math.round((view && view.offsetTop) || 0) + 'px');
+          root.style.setProperty('--vv-left', Math.round((view && view.offsetLeft) || 0) + 'px');
+          var landscape = width >= height;
+          root.dataset.orient = landscape ? 'landscape' : 'portrait';
+          root.dataset.short = landscape && height <= 430 ? '1' : '0';
+          root.dataset.wide = width >= 560 ? '1' : '0';
+        }
+        sync();
+        window.addEventListener('resize', sync);
+        window.addEventListener('orientationchange', sync);
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', sync);
+          window.visualViewport.addEventListener('scroll', sync);
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-JJjB4AaJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BPfre4p6.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  
+<script>
+(function(){
+  function px(name){
+    const v=getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const n=parseFloat(v);
+    return Number.isFinite(n)?n:0;
+  }
+  function safeSide(side){
+    const probe=document.createElement('div');
+    probe.style.cssText='position:fixed;visibility:hidden;padding-'+side+':env(safe-area-inset-'+side+')';
+    document.body.appendChild(probe);
+    const n=parseFloat(getComputedStyle(probe).getPropertyValue('padding-'+side))||0;
+    probe.remove();
+    return n;
+  }
+  function clamp(){
+    if(document.documentElement.dataset.orient!=='landscape') return;
+    const left=window.__SAFE_L ?? safeSide('left');
+    const right=window.__SAFE_R ?? safeSide('right');
+    const minL=left+4;
+    let maxR=innerWidth-right-4;
+    const blockers=[];
+    const loot=null; // loot panel is moved to the left in landscape
+    if(loot){
+      const card=loot.closest('.float-card')||loot;
+      const lr=card.getBoundingClientRect();
+      if(lr.width>2) blockers.push(lr);
+    }
+    const drawer=document.querySelector('.map-drawer');
+    if(drawer && getComputedStyle(drawer).visibility!=='hidden' && getComputedStyle(drawer).display!=='none'){
+      const dr=drawer.getBoundingClientRect();
+      if(dr.width>2) blockers.push(dr);
+    }
+    document.querySelectorAll('.map-pin, .map-fog-seal').forEach(el=>{
+      el.style.removeProperty('margin-left');
+      const r0=el.getBoundingClientRect();
+      let left=r0.left, right=r0.right, top=r0.top, bottom=r0.bottom;
+      el.querySelectorAll('*').forEach(ch=>{
+        const cr=ch.getBoundingClientRect();
+        if(cr.width<1||cr.height<1) return;
+        left=Math.min(left, cr.left); right=Math.max(right, cr.right);
+        top=Math.min(top, cr.top); bottom=Math.max(bottom, cr.bottom);
+      });
+      const r={left, right, top, bottom};
+      let dx=0;
+      if(r.right>maxR) dx=maxR-r.right;
+      for(const b of blockers){
+        const overlapY=r.bottom>b.top+2 && r.top<b.bottom-2;
+        const overlapX=(r.right+dx)>b.left-6 && (r.left+dx)<b.right;
+        if(overlapY && overlapX) dx=Math.min(dx, (b.left-8)-(r.right));
+      }
+      if(r.left+dx<minL) dx=minL-r.left;
+      if(Math.abs(dx)>0.5) el.style.marginLeft=dx+'px';
+    });
+    // separate pins that the horizontal clamp stacked on top of each other
+    const pins=[...document.querySelectorAll('.map-pin, .map-fog-seal')].filter(el=>{
+      const s=getComputedStyle(el);
+      return s.display!=='none' && s.visibility!=='hidden' && el.getClientRects().length;
+    });
+    pins.forEach(el=>el.style.removeProperty('margin-top'));
+    const boxOf=(el)=>{
+      const r0=el.getBoundingClientRect();
+      let left=r0.left, right=r0.right, top=r0.top, bottom=r0.bottom;
+      el.querySelectorAll('*').forEach(ch=>{
+        const cr=ch.getBoundingClientRect();
+        if(cr.width<1||cr.height<1) return;
+        left=Math.min(left, cr.left); right=Math.max(right, cr.right);
+        top=Math.min(top, cr.top); bottom=Math.max(bottom, cr.bottom);
+      });
+      return {left, right, top, bottom};
+    };
+    const topLimit=8;
+    let botLimit=innerHeight-24;
+    const dock=document.querySelector('.game-dock');
+    if(dock){
+      const dk=dock.getBoundingClientRect();
+      if(dk.height>2) botLimit=Math.min(botLimit, dk.top-4);
+    }
+    for(let pass=0; pass<6; pass++){
+      let moved=false;
+      const boxes=pins.map(el=>({el, b:boxOf(el)}));
+      boxes.sort((a,c)=>a.b.top-c.b.top);
+      for(let i=0;i<boxes.length;i++){
+        for(let j=i+1;j<boxes.length;j++){
+          const A=boxes[i], B=boxes[j];
+          const ox=Math.min(A.b.right,B.b.right)-Math.max(A.b.left,B.b.left);
+          const oy=Math.min(A.b.bottom,B.b.bottom)-Math.max(A.b.top,B.b.top);
+          if(ox>4 && oy>4){
+            const need=oy+6;
+            const downRoom=botLimit-B.b.bottom;
+            const upRoom=A.b.top-topLimit;
+            if(downRoom>=need || downRoom>=upRoom){
+              const cur=parseFloat(B.el.style.marginTop)||0;
+              B.el.style.marginTop=(cur+need)+'px';
+            }else{
+              const cur=parseFloat(A.el.style.marginTop)||0;
+              A.el.style.marginTop=(cur-need)+'px';
+            }
+            moved=true;
+          }
+        }
+      }
+      if(!moved) break;
+    }
+  }
+  let busy=false;
+  const run=()=>{
+    if(busy) return;
+    busy=true;
+    try{ clamp(); } finally { busy=false; }
+  };
+  const start=()=>{
+    run();
+    const obs=new MutationObserver(()=>{ if(!busy) requestAnimationFrame(run); });
+    obs.observe(document.documentElement,{subtree:true,childList:true});
+    addEventListener('resize', run);
+    visualViewport && visualViewport.addEventListener('resize', run);
+    setInterval(run, 700);
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+
+</body>
+</html>

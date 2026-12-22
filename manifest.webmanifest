@@ -1,0 +1,26 @@
+{
+  "name": "转世到蛊界",
+  "short_name": "转世蛊界",
+  "description": "转世坠入蛊界的暗黑修仙录。天道无情，弱肉强食，利益至上。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d0b0e",
+  "theme_color": "#0d0b0e",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

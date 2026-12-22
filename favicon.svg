@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#0b0a09"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#d4af37" stroke-width="2"/>
+  <path d="M32 12c8 8 8 16 0 24-8-8-8-16 0-24z" fill="#9e2a2b"/>
+  <path d="M18 40c8-2 20-2 28 0-6 8-22 8-28 0z" fill="#3b6e61"/>
+  <text x="32" y="36" text-anchor="middle" font-size="16" fill="#f0d27a" font-family="serif">蛊</text>
+</svg>
