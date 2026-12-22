@@ -1,4 +1,4 @@
-const CACHE = 'zhuanshi-gujie-v1-bgm2'
+const CACHE = 'zhuanshi-gujie-v1-play21'
 const PRECACHE = [
   '/',
   '/index.html',
@@ -11,6 +11,21 @@ const PRECACHE = [
   '/art/scene_map.jpg',
   '/art/scene_combat.jpg',
   '/art/scene_dual.jpg',
+  '/art/scene_guyue_hut.jpg',
+  '/art/scene_academy_yard.jpg',
+  '/art/scene_qingmao_market.jpg',
+  '/art/scene_rain_tavern.jpg',
+  '/art/scene_beast_woods.jpg',
+  '/art/scene_forbidden_cave.jpg',
+  '/art/scene_caravan_camp.jpg',
+  '/art/scene_nanjiang.jpg',
+  '/art/scene_zhongzhou.jpg',
+  '/art/scene_beiyuan.jpg',
+  '/art/scene_donghai.jpg',
+  '/art/scene_ximo.jpg',
+  '/art/scene_baohuang.jpg',
+  '/art/scene_baitian.jpg',
+  '/art/scene_heitian.jpg',
   '/art/portrait_bai_ningshuang.jpg',
   '/art/portrait_shang_feiyan.jpg',
   '/art/portrait_yelu_shuang.jpg',
@@ -23,8 +38,19 @@ const PRECACHE = [
   '/art/portrait_su_wanqing.jpg',
   '/art/portrait_yan_ruling.jpg',
   '/art/portrait_lin_cangyue.jpg',
+  '/art/portrait_guyue_chilian.jpg',
   '/art/portrait_protagonist.jpg',
   '/art/enemy_immortal.jpg',
+  '/art/enemy_beast_wolf.jpg',
+  '/art/enemy_thunder_wolf.jpg',
+  '/art/enemy_guyue_peer.jpg',
+  '/art/enemy_demonic.jpg',
+  '/art/enemy_guard.jpg',
+  '/art/enemy_elder.jpg',
+  '/art/enemy_beiyuan.jpg',
+  '/art/enemy_ximo.jpg',
+  '/art/enemy_donghai.jpg',
+  '/art/enemy_zhongzhou.jpg',
   '/art/video_meditation.mp4',
   '/art/video_dual.mp4',
   '/art/video_combat.mp4',
@@ -59,7 +85,7 @@ self.addEventListener('fetch', (event) => {
           return response
         })
         .catch(() => cached)
-      return fetched
+      return cached || fetched
     }),
   )
 })
